@@ -1,0 +1,115 @@
+module boggled {
+    module client {
+            module app {
+                interface ClientApp {
+                    typedef sequence<string> strings;
+                    typedef sequence<long> integers;
+                    void sendLetters(in string letters);
+                    void invalidGame();
+                    void sendRoundScore(in long score, in string winner, in boolean isGameEnd);
+                    void sendGameRankings(in strings usernames, in integers scores);
+                    void sendGameWinner(in string username, in long score);
+                    boolean login(in string username, in string password);
+                    void waitPlayers(in long timeout);
+                    void joinGame(in long game_id);
+                    boolean submitWord(in string word);
+                    void banPlayer();
+                };
+            };
+        };
+
+    module server {
+        module models {
+            module tables {
+                module player {
+                    struct Player {
+                        long playerId;
+                        string username;
+                        string password;
+                        string status;
+                        boolean isBanned;
+                        long playerWins;
+                    };
+                };
+
+                module leaderboard {
+                    struct Leaderboard {
+                        string username;
+                        long playerWins;
+                        string longestWord;
+                    };
+                };
+
+                module game {
+                    struct Game {
+                        long gameId;
+                        string startTime;
+                        string endTime;
+                        long numRounds;
+                        string gameStatus;
+                        string playerWinner;
+                    };
+                };
+
+                module round {
+                    struct Round {
+                        long playerId;
+                        long gameId;
+                        string numOfRoundsWon;
+                        long longestWord;
+                    };
+                };
+            };
+        };
+        module app {
+            typedef sequence<server::models::tables::leaderboard::Leaderboard> leaderboards;
+            typedef sequence<long> timeSettings;
+            interface ServerApp {
+                leaderboards getLeaderboards();
+                long login(in string username, in string password);
+                boolean register(in string username, in string password);
+                long registerCallback(in client::app::ClientApp callback, in string username);
+                void logout(in long player_id);
+                timeSettings getTimeSettings();
+                server::models::tables::game::Game findGame(in long player_id);
+                server::models::tables::game::Game createGame(in long player_id);
+                void startGame(in long gameId);
+                boolean validateWord(in long game_id, in long player_id, in string word);
+                void getRoundScore(in long game_id);
+                void endGame(in long game_id);
+                void stopGame(in long game_id);
+                void startRound();
+                void endRound();
+                long editRoundDuration(in long roundDuration);
+                long editWaitingTime(in long waitingTime);
+                long editMaxPlayers(in long numPlayers);
+            };
+        };
+
+        module controller {
+            module exceptions {
+                exception InvalidCredentialsException {
+                    string message;
+                };
+                exception AlreadyLoggedInException {
+                    string message;
+                };
+                exception PlayerBannedException {
+                    string message;
+                };
+                exception PlayerExistsException {
+                    string message;
+                };
+                exception NoPlayerException {
+                    string message;
+                };
+                exception InvalidWordException {
+                    string message;
+                };
+                exception LessThanFourWordsException {
+                    string message;
+                };
+            };
+        };
+    };
+};

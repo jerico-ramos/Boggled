@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Server" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="boggled.server.Server" />
+    <module name="2024-2_9472-finbusretro_java" />
+    <option name="PROGRAM_PARAMETERS" value="start orbd -ORBInitialPort 10050 -ORBInitialHost localhost" />
+    <option name="WORKING_DIRECTORY" value="$ProjectFileDir$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

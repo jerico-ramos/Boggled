@@ -1,0 +1,6 @@
+/out/production/
+/src/orb.db
+
+# Ignore generated documentation
+doc
+lib
